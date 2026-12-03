@@ -3,3 +3,5 @@ data/structures_nbarc/
 tmp/
 __pycache__/
 data/structures_nbarc_filtered/
+foldseek/*.tsv
+tmp/
