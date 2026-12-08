@@ -7,3 +7,5 @@ foldseek/*.tsv
 tmp/
 foldseek/*.tsv
 tmp/
+data/structures_nterm/
+data/structures_post/
