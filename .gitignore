@@ -9,3 +9,6 @@ foldseek/*.tsv
 tmp/
 data/structures_nterm/
 data/structures_post/
+tmp_post_sample/
+tmp_post/
+data/structures_post_sample/
