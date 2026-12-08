@@ -12,8 +12,8 @@ Hypotheses (set before analysis):
 Predicted structures only, public data only, no wet lab. Related work clusters predicted structures across the whole tree of life (Barrio-Hernandez et al. 2023) or across many plant species (Chen et al. 2026, Plant Cell, in press; see the overview by Mbaluto 2026 and Yu et al. 2025). Plant structure predictions are also less well benchmarked than others (Haley et al. 2025, bioRxiv preprint). To my knowledge, I did not find a study that does a focused, family-level structural comparison of NLRs within one plant family and links it to a sequence-based tree. I have not done an exhaustive literature search. TODO: search PubMed and Google Scholar before publishing this claim.
 
 ## Data sources
-- UniProtKB: proteins annotated with Pfam PF00931 (NB-ARC) for tomato (taxon 4081), potato (4113), pepper (4072) and *N. tabacum* (4097). TODO: access date.
-- AlphaFold Protein Structure Database: predicted models. TODO: database version and access date.
+- UniProtKB: proteins annotated with Pfam PF00931 (NB-ARC) for tomato (taxon 4081), potato (4113), pepper (4072) and *N. tabacum* (4097). Accessed 2026-12-08.
+- AlphaFold Protein Structure Database: predicted models. Model version v6, accessed 2026-12-08.
 - Pfam PF00931.30 HMM (152 positions), reused from my earlier NLR project.
 
 ## Methods
@@ -24,7 +24,7 @@ Scripts are in `scripts/` and run in numbered order (environment: `environment.y
 3. `03_plddt_qc.py`: mean pLDDT per full-length model.
 4. `04a_fetch_fasta.py`, `04_trim_nbarc.py`: `hmmsearch` (E < 1e-5) to find the NB-ARC core; hits within 60 residues were merged and the best block kept; structures were cut to that region. 1,566 of 1,599 proteins had a hit.
    `04b_plddt_nbarc.py`, `04c_filter.py`: kept cores of at least 120 residues with mean pLDDT of at least 70. The 1,166 proteins left are the analysis set (potato 362, pepper 361, tobacco 241, tomato 202).
-5. `05_foldseek.sh`: all-vs-all Foldseek search (TM-align mode, exhaustive search). TODO: Foldseek version.
+5. `05_foldseek.sh`: all-vs-all Foldseek search (TM-align mode, exhaustive search). Foldseek version 11.b853a93.
 6. `06_cluster.py`: similarity = mean of the two length-normalised TM-scores (qtmscore, ttmscore); pairs with no alignment set to 0; average-linkage clustering cut at TM 0.5, 0.7, 0.8 and 0.9 (all four fixed in advance, because 0.5 turned out to be uninformative for a conserved core).
 7. `07_seq_vs_struct.py`: TM-score against identity inside the structural alignment.
 8. `08a`-`08d`: sequence tree for H3. IDs from my earlier project's tree (RefSeq) could not be mapped well to UniProt (only 247 of 1,038 leaves matched by sequence), so a new tree was built from the 1,166 NB-ARC cores (MAFFT, FastTree with the LG model). Patristic distance was correlated with 1 - TM, and structure clusters at TM >= 0.9 were compared with sequence groups cut from the tree (adjusted Rand index against a shuffled-label baseline, and over a fixed grid of 5, 10, 20, 50, 109 and 200 sequence groups in `08e_h3_sensitivity.py`).
