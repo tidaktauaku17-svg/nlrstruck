@@ -52,4 +52,7 @@ cat = out.set_index("accession").loc[ids, "species"].astype("category")
 pal = dict(zip(cat.cat.categories, sns.color_palette("Set2", len(cat.cat.categories))))
 g = sns.clustermap(M, row_linkage=Z, col_linkage=Z, row_colors=cat.map(pal).values,
                    cmap="viridis", figsize=(10, 10), xticklabels=False, yticklabels=False)
+from matplotlib.patches import Patch
+g.fig.legend(handles=[Patch(color=pal[k], label=k) for k in pal], title="Species",
+             loc="lower left", bbox_to_anchor=(0.02, 0.02), frameon=False)
 g.savefig("results/figures/fig1_tm_clustermap.png", dpi=300)
