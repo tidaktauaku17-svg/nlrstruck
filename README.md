@@ -9,7 +9,7 @@ Hypotheses (set before analysis):
 - **H3:** structure clusters group NLRs differently from a sequence tree.
 
 ## Scope and gap
-Predicted structures only, public data only, no wet lab. Related work clusters predicted structures across the whole tree of life (Barrio-Hernandez et al. 2023) or across many plant species (Chen et al. 2026, Plant Cell, in press; see the overview by Mbaluto 2026 and Yu et al. 2025). Plant structure predictions are also less well benchmarked than others (Haley et al. 2025, bioRxiv preprint). To my knowledge, I did not find a study that does a focused, family-level structural comparison of NLRs within one plant family and links it to a sequence-based tree. I have not done an exhaustive literature search. TODO: search PubMed and Google Scholar before publishing this claim.
+Predicted structures only, public data only, no wet lab. Related work clusters predicted structures across the whole tree of life (Barrio-Hernandez et al. 2023) or across many plant species (Chen et al. 2026, Plant Cell, in press; see the overview by Mbaluto 2026 and Yu et al. 2025). Plant structure predictions are also less well benchmarked than others (Haley et al. 2025, bioRxiv preprint). The closest work I found uses AlphaFold 3 on Solanaceae and other NLRs to model oligomeric CC-NB-ARC assemblies (a dataset of 637 NRC-clade proteins from the Sainsbury Laboratory, Zenodo, 2026) and to classify sensor and helper NLRs from predicted-structure confidence scores (Toghani et al. 2025). To my knowledge, I did not find a study that does a family-wide, single-chain Foldseek comparison of the NB-ARC core across Solanaceae and compares it with a sequence tree. My search (two web searches, December 2026) was not exhaustive.
 
 ## Data sources
 - UniProtKB: proteins annotated with Pfam PF00931 (NB-ARC) for tomato (taxon 4081), potato (4113), pepper (4072) and *N. tabacum* (4097). Accessed 2026-12-08.
@@ -48,6 +48,7 @@ Figures: `results/figures/fig1_tm_clustermap.png`, `fig2_seq_vs_struct.png`, `fi
 - Identity is taken from Foldseek's structural alignment, a rough proxy for sequence identity.
 - 1,002 of 2,597 requested proteins had no AlphaFold model; proteins shorter than 300 aa were not requested. 93 core sequences are exact duplicates of others. About 9,500 of the ~1.36 million pairs had no alignment and were set to TM = 0 in the matrix (excluded in the H3 analysis).
 - H2 caveats: the regions compared are not like for like with the core (a compact domain of about 150 residues against a multi-part region of about 560 residues), and TM-align scores multi-part regions lower when the parts are oriented differently, so a lower TM is not proof of greater divergence. The ARC/LRR region contains ARC subdomains as well as the LRR, so the LRR cannot be isolated. Only regions with pLDDT >= 70 were analysed (27% of proteins for the N-terminus), which probably understates diversity. N-terminal regions of CNL, TNL and RNL proteins are different domain types, which alone can lower TM. The ARC/LRR result is from a random sample of 200 proteins (tomato under-represented, 26).
+- Toghani et al. 2025 report, in their own setting, that structure-based classification of sensor and helper NLRs was more robust than sequence-based classification. That used AlphaFold 3 confidence scores on a curated set, so it is not directly comparable to the TM-score comparison here, where structure largely followed sequence.
 - One structure tool, fixed thresholds (decided before the analysis, not tuned to the results), and a fast tree (FastTree) on a short domain.
 - The old sequence tree covered *S. pennellii* and *N. attenuata* instead of *N. tabacum*, so it was not reused.
 
@@ -65,5 +66,7 @@ Not tracked: `data/structures_*`, `foldseek/*.tsv`, `tmp/`.
 - Chen J et al. 2026. Structure-guided discovery of novel protein functions in plants. Plant Cell. In press.
 - Mbaluto CM. 2026. Beyond sequences: structure-guided discovery of novel protein functions in plants. Plant Cell 38:koag009. doi:10.1093/plcell/koag009
 - Yu M, Wu J, Zhao C, Qiu J-L. 2025. Exploring plant protein functions through structure-based clustering. Trends Plant Sci 30:1111-1118. doi:10.1016/j.tplants.2025.03.014
+- Toghani A et al. 2025. Can AI modeling of protein structures distinguish between sensor and helper NLR immune receptors? New Phytol 248:17-23. doi:10.1111/nph.70391
+- Sainsbury Laboratory. 2026. AlphaFold 3 hexameric resistosome models for 637 NRC-clade NLR proteins from Solanaceae. Zenodo dataset, record 19860918.
 - Haley OC et al. 2025. Why do some predicted protein structures fold poorly? Benchmarking AlphaFold, ESMFold, and Boltz in maize. bioRxiv. doi:10.1101/2025.07.05.663230
 - van Kempen M et al. 2024. Fast and accurate protein structure search with Foldseek. Nat Biotechnol 42:243-246. doi:10.1038/s41587-023-01773-0
