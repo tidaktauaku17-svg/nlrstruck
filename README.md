@@ -39,7 +39,27 @@ Numbers below are from the runs in this repository.
 - **H3.** Structural distance (1 - TM) was strongly correlated with patristic distance on a FastTree built from the 1,166 NB-ARC cores (Spearman 0.71 over 674,626 aligned pairs); mean TM fell from 0.92 among the closest relatives to 0.77 among the most distant. Structure clusters at TM >= 0.9 (109 clusters) matched sequence groups cut from the tree well at coarse resolution (adjusted Rand index 0.37 at 5 groups, 0.66 at 10, 0.65 at 20) and poorly at fine resolution (0.18 at 50, 0.09 at 109, 0.05 at 200). The structure clusters are lopsided (largest 556, 134, 133; 71 singletons) while the sequence groups are more even (largest 86 at k = 109), so the fine-scale mismatch mostly reflects granularity. Clusters at TM >= 0.7 and 0.8 are dominated by one giant cluster, so their ARI (about 0.00 to 0.03) is uninformative. Overall, structure largely follows sequence relatedness at the clade level in this set, so H3 is not supported. Because AlphaFold predictions are derived from sequence, the two measures are not independent.
 - **H2.** For length-matched pairs, the N-terminal regions (310 proteins, 21,751 pairs) had median TM 0.70 and 35.5% of pairs at TM >= 0.8, against 0.89 and 82.6% for the NB-ARC core of the same pairs. The ARC/LRR regions (200 proteins, 8,208 pairs) had median TM 0.74 and 36.3%, against 0.88 and 87.7% for the core. Both regions are therefore less structurally uniform than the core, which is consistent with H2. The N-terminal TM distribution is bimodal (about 48% of pairs at TM <= 0.4 and 19% at >= 0.8), which suggests a mixture of different fold types, but the types were not identified.
 
-Figures: `results/figures/fig1_tm_clustermap.png`, `fig2_seq_vs_struct.png`, `fig3_tree_vs_structure.png`. Tables: `results/tables/`.
+### Figures
+
+<p align="center">
+  <img src="results/figures/fig1_tm_clustermap.png" width="600" alt="Clustermap of NB-ARC core TM-scores">
+</p>
+
+**Figure 1.** Pairwise TM-score matrix of the 1,166 NB-ARC cores, clustered by average linkage. Row colours show species. Most of the matrix is high (median TM 0.85).
+
+<p align="center">
+  <img src="results/figures/fig2_seq_vs_struct.png" width="450" alt="TM-score against sequence identity">
+</p>
+
+**Figure 2.** TM-score against sequence identity inside the structural alignment, for all protein pairs (colour: number of pairs, log scale). Dashed lines mark TM = 0.5 and identity = 0.30.
+
+<p align="center">
+  <img src="results/figures/fig3_tree_vs_structure.png" width="450" alt="Structural distance against tree distance">
+</p>
+
+**Figure 3.** Structural distance (1 - TM) against patristic distance on the NB-ARC core tree, for aligned protein pairs (Spearman 0.71).
+
+Tables are in `results/tables/`.
 
 ## Limitations
 - Predicted single-chain structures only. NLRs are autoinhibited and form complexes when active, which a prediction does not capture. Nothing here says anything about function, activation or resistance.
